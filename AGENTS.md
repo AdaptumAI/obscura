@@ -59,6 +59,14 @@ It serves local fixtures, so it is deterministic and offline. WPT conformance
 and the real-world render corpus also live in that repo; report WPT as subtest
 pass %, not whole-file pass.
 
+**Testing standard — no tests just to add tests.** Every test must earn its
+execution and maintenance cost, stay as fast and lightweight as possible while
+exercising the real engine, and guard a distinct behaviour contract or realistic
+regression. Never add filler tests to pad counts or mirror implementation
+details; delete obsolete/duplicate tests, unused fixtures, and unnecessary
+mocks, and consolidate overlapping checks around the strongest real guard (never
+deleting the only useful guard for an active contract).
+
 ## Before you finish
 
 For any code change:
